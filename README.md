@@ -1,28 +1,23 @@
-# W001 Teacher's Hub
+# W001 Daily Review Quiz Hub
 
-Static quiz hub for GitHub Pages. 65 daily Review quizzes (Weeks 2 to 14, Sunday to Thursday), 20 questions each. The questions come from the published "Hub bank" Google Sheet.
+Daily writing practice with optional class reporting. These quizzes carry no marks. The existing quiz URLs still use `quiz.html?id=…`.
 
-## Files
-- `index.html` teacher page: pick the day, make a session QR code, preview the quiz, open the answer key.
-- `quiz.html` student page (opens from the QR code).
-- `key.html` printable teacher answer key for one day.
-- `css/styles.css` the look.
-- `js/config.js` the link to the published sheet. Change the link here if you ever republish.
-- `js/loader.js` reads the sheet. `js/quiz.js`, `js/teacher.js`, `js/key.js` are the pages' code.
-- `js/quiz-data.js` the course plan (units and weeks). The questions themselves are in the sheet.
+- [Quiz list](index.html) includes 60 starters. Choose a week, open a quiz or show the QR code. Tap a QR image to enlarge it.
+- [Sample class](demo.html) uses fictional results for 18 learners. No sign-in or reporting server is required.
+- [Teacher results](results.html) requires a configured reporting service. The class view opens with the least understood questions first.
+- [Teacher guide](docs/REPORTING.md) covers class setup, student instructions and interpreting results.
+- [Deployment and tests](apps-script/README.md) covers private storage, configuration and checks before release.
 
-## Put it on GitHub Pages
-1. In your repository choose Add file, then Upload files.
-2. Drag in `index.html`, `quiz.html`, `key.html`, `README.md`, and the two folders `css` and `js`. Keep the folder names exactly as they are.
-3. Commit the changes.
-4. Settings, Pages, deploy from branch `main` and `/ (root)`.
-5. Open the Pages address. A "Live data" note on the teacher page means the sheet loaded.
+## Schedule
 
-## Edit questions
-Edit the `W001_Hub_bank` sheet. Changes appear in the Hub a few minutes after you edit, because Google refreshes the published copy on its own schedule.
-- Multiple choice and find-the-error: options in columns a to d, answer is the letter A to D.
-- Click-to-identify: type the answer numbers with semicolons, for example `2; 4; 6`. Google Sheets turns `5, 6, 7` into a date unless the cell is plain text.
-- Rows that are incomplete are skipped, and the teacher page lists them.
+Week 1 has five short quizzes. Sunday has five questions and Monday through Thursday have six each. Weeks 2–14 have 20 questions per quiz. The ten Thursdays in Weeks 2–6 and 8–12 are for Blackboard concept checks. Those ten existing links still open for individual practice only. Thursdays in Weeks 1, 7, 13 and 14 remain on the list.
 
-## Privacy
-No student data is stored or sent anywhere. Answers stay in the student's browser. A published sheet can be read by anyone with the link, so keep secure Weekly Writing material out of it.
+## Question updates
+
+The existing published question sheet supplies the questions. Keep its access limited to designated editors. It must contain only practice items that are safe to publish. Keep graded assessment banks, credentials and student data separate.
+
+Edit prompts and keys in place and preserve quiz IDs, row numbers and question types. Multiple choice and error items use letters A–D. Use semicolons between answer numbers in identification items. Allow time for the published CSV to refresh. If the bank is unavailable, the browser can use the most recent complete copy it loaded on that device. The loader and reporting service validate the current 70 quiz IDs and counts. When the structure changes, update the expected counts, server row positions and QR assets together. Do not change keys during an active class.
+
+## Deployment state
+
+An empty REPORT_URL in `js/config.js` keeps every quiz in individual practice mode. The sample class always runs locally. Deploy the backend from a separate private Google Apps Script project and verify the full flow with made-up names before enabling classroom reporting.

@@ -1,10 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W001 Daily Review Quiz Hub</title><link rel="stylesheet" href="css/styles.css"></head><body>
-<header class="topbar"><div class="brandmark">W1</div><div class="brandtext"><strong>W001</strong><span>Daily Review Quiz Hub</span></div></header>
-<main class="wrap"><section class="hero"><div><div class="eyebrow">All units · teacher hub</div><h1>Review. Recycle.<br>Start writing.</h1><p class="lead">Choose today's 20-question entry quiz and put its QR code on the screen. Students scan, complete the quiz on their phones, and see their score and answers at the end.</p></div></section>
-<div class="phase-rail" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="notice"><strong>Teacher view.</strong> “Show QR code” displays that day's QR code and link. The link is the same every time. Students scan it, answer the 20 questions on their phones and see their score and answers at the end. Nothing is recorded.</div>
-<div class="notice" id="sourceNote" style="display:none"></div>
-<div class="toolbar"><select id="unitFilter" aria-label="Filter by unit"></select><select id="weekFilter" aria-label="Filter by week"></select><input id="searchBox" type="search" placeholder="Search quiz or review focus"></div>
-<section id="quizGrid" class="quiz-grid"></section></main>
-<footer>W001 · static GitHub Pages package · no student data is stored or transmitted by this site.</footer>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script><script src="js/config.js"></script><script src="js/quiz-data.js"></script><script src="js/loader.js"></script><script src="js/teacher.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>W001 Daily Review Quiz Hub</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brandmark">W1</div>
+      <div class="brandtext">
+        <strong>W001</strong><span>Daily Review Quiz Hub</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">W001 · Daily review</div>
+          <h1>Daily review</h1>
+          <p class="lead">
+            Choose a day and show the QR code. Students can join a class or
+            practise on their own.
+          </p>
+          <a class="btn teal" href="results.html">Teacher results →</a>
+        </div>
+      </section>
+      <div class="phase-rail" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="notice">
+        No marks. On CCQ Thursdays, use Blackboard. Launch Week has short
+        quizzes. Other starters have 20 questions.
+      </div>
+      <div class="notice" id="sourceNote" style="display: none"></div>
+      <div class="toolbar">
+        <select id="unitFilter" aria-label="Filter by unit"></select
+        ><select id="weekFilter" aria-label="Filter by week"></select
+        ><input
+          id="searchBox"
+          type="search"
+          placeholder="Search quiz or review focus"
+        />
+      </div>
+      <section id="quizGrid" class="quiz-grid"></section>
+    </main>
+    <footer>W001 · Practice only. Class results are for your teacher.</footer>
+    <script src="js/config.js"></script>
+    <script src="js/quiz-data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/qr.js"></script>
+    <script src="js/teacher.js"></script>
+  </body>
+</html>
