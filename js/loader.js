@@ -1,4 +1,4 @@
-// Loads question data. Uses the published spreadsheet if configured, otherwise the bundled file.
+// Use the published sheet, falling back to the most recent complete local copy.
 (function () {
   const CFG = window.W001_CONFIG || {};
   window.W001_PHASE_COLORS = {
@@ -249,7 +249,11 @@
     }
     const ctl =
       typeof AbortController === "function" ? new AbortController() : null;
-    const timer = setTimeout(() => ctl && ctl.abort(), CFG.TIMEOUT_MS || 15000);
+    let timeout = CFG.TIMEOUT_MS || 30000;
+    try {
+      if (localStorage.getItem(key)) timeout = Math.min(8000, timeout);
+    } catch {}
+    const timer = setTimeout(() => ctl && ctl.abort(), timeout);
     fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
       .then((r) => {
         if (!r.ok) throw new Error("http");

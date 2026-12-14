@@ -32,9 +32,12 @@ function W001Start() {
   if (!data.quizzes.length && srcNote) {
     srcNote.style.display = "block";
     srcNote.innerHTML =
-      "<strong>No questions loaded.</strong> The Hub could not read the spreadsheet. Check the link in js/config.js and that the sheet is published as CSV.";
+      "<strong>No questions loaded.</strong> Check your connection and try again.";
+    grid.innerHTML = '<button class="btn" id="reload">Try again</button>';
+    document.getElementById("reload").onclick = () => location.reload();
+    return;
   }
-  if (window.W001_SOURCE !== "spreadsheet") {
+  if (window.W001_SOURCE === "cached") {
     srcNote.style.display = "block";
     srcNote.textContent =
       "Using the saved question bank. Live updates are unavailable.";

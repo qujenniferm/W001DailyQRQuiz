@@ -371,6 +371,8 @@
         el("enter").disabled = false;
       }
     };
+    form.hidden = false;
+    el("status").textContent = "";
     if (window.W001_DEMO) {
       el("week").value = "2";
       populate();
