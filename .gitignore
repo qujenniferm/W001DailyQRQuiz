@@ -1,0 +1,4 @@
+
+# Private local test fixtures
+*.csv
+.env*
